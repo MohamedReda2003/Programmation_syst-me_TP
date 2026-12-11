@@ -5,7 +5,7 @@
 #define BUFFER_SIZE 1024
 
 int main(void) {
-    const char *welcome_msg = "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n";
+    const char *welcome_msg = "Welcome in the ENSEA shell.\nTo quit, type 'exit'.\n";
     const char *bye_msg = "Bye bye...\n";
     const char *prompt = "enseash % ";
     char buffer[BUFFER_SIZE];
@@ -18,7 +18,7 @@ int main(void) {
 
         bytes_read = read(STDIN_FILENO, buffer, BUFFER_SIZE - 1);
 
-        // Gestion de Ctrl+D (EOF)
+        // Ctrl+D (EOF)
         if (bytes_read <= 0) {
             write(STDOUT_FILENO, "\n", 1);
             write(STDOUT_FILENO, bye_msg, strlen(bye_msg));
