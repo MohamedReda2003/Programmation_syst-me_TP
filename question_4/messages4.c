@@ -23,8 +23,10 @@
 #define NEWLINE_STR "\n"
 
 
+
 void check_syscall(ssize_t status, const char *error_context) {
     if (status == SYSCALL_ERROR) {
+        // If a system call fails, print the error context and exit the program with a failure status
         perror(error_context);
         exit(EXIT_FAILURE);
     }
@@ -34,6 +36,7 @@ void check_syscall(ssize_t status, const char *error_context) {
 void print_stdout(const char *message) {
     size_t length = strnlen(message, BUFFER_SIZE);
     ssize_t written = write(STDOUT_FILENO, message, length);
+    // Check if the write operation was successful; if not, handle the error
     check_syscall(written, "write");
 }
 
