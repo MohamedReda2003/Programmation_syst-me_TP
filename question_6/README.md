@@ -11,7 +11,7 @@ What is new now is that we can execute commands with arguments.
 - Ignores empty lines.
 - Exits when the user enters `exit` or presses **Ctrl+D**.
 - Reports errors encountered while reading input, creating or waiting for a process, or measuring execution time.
-- Is more specefic when finding arguments in the command line
+- Is more specific when finding arguments in the command line
 
 
 ## Compilation
