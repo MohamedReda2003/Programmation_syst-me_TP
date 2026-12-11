@@ -5,17 +5,17 @@
 #define BUFFER_SIZE 1024
 
 int main(void) {
-    const char *welcome_msg = "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n";
-    const char *prompt = "enseash % ";
-    char buffer[BUFFER_SIZE];
-    ssize_t bytes_read;
+    const char *welcome_msg = "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"; // Welcome message
+    const char *prompt = "enseash % ";// Prompt
+    char buffer[BUFFER_SIZE];// Buffer to store user input: 1024 characters maximum =2^10
+    ssize_t bytes_read; // Number of bytes read from standard input
 
-    write(STDOUT_FILENO, welcome_msg, strlen(welcome_msg));
+    write(STDOUT_FILENO, welcome_msg, strlen(welcome_msg)); // Display welcome message
 
     while (1) {
-        write(STDOUT_FILENO, prompt, strlen(prompt));
+        write(STDOUT_FILENO, prompt, strlen(prompt)); // Display prompt
 
-        bytes_read = read(STDIN_FILENO, buffer, BUFFER_SIZE - 1);
+        bytes_read = read(STDIN_FILENO, buffer, BUFFER_SIZE - 1); // Read user input from standard input and store the result in the buffer
 
 
         
@@ -23,10 +23,10 @@ int main(void) {
             buffer[bytes_read - 1] = '\0';
         } else {
             buffer[bytes_read] = '\0';
-        }
+        }// Replace the newline character with a null character to terminate the string
 
      
     }
 
-    return EXIT_SUCCESS;
+    return EXIT_SUCCESS; // Indicate that the program has finished successfully
 }

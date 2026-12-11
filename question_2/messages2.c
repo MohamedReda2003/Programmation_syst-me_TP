@@ -11,17 +11,17 @@
 #define ERR_FORK_MSG "Error: fork failed.\n"
 #define ERR_EXEC_MSG "Command not found or execution failed.\n"
 
-/* Displays a null-terminated string on standard output using write */
+// Displays a null-terminated string on standard output using write
 void print_stdout(const char *message) {
     write(STDOUT_FILENO, message, strnlen(message, BUFFER_SIZE));
 }
 
-/* Displays an error message on standard error using write */
+//Displays an error message on standard error using write 
 void print_stderr(const char *message) {
     write(STDERR_FILENO, message, strnlen(message, BUFFER_SIZE));
 }
 
-/* Reads user input from standard input and removes the trailing newline */
+// Reads user input from standard input and removes the trailing newline
 ssize_t read_command(char *buffer, size_t max_size) {
     ssize_t bytes_read = read(STDIN_FILENO, buffer, max_size - 1);
 
@@ -37,7 +37,7 @@ ssize_t read_command(char *buffer, size_t max_size) {
 
 
 
-/* Forks a child process to execute a single command without arguments */
+// Forks a child process to execute a single command without arguments
 void execute_simple_command(const char *command) {
     pid_t pid = fork();
 
@@ -47,14 +47,14 @@ void execute_simple_command(const char *command) {
     }
 
     if (pid == 0) {
-        /* Child process: replace current image with the requested command */
+        // Child process: replace current image with the requested command
         execlp(command, command, (char *)NULL);
         
-        /* execlp only returns if an error occurred */
+        // execlp only returns if an error occurred
         print_stderr(ERR_EXEC_MSG);
         exit(EXIT_FAILURE);
     } else {
-        /* Parent process: wait for the child process to complete */
+        // Parent process: wait for the child process to complete
         int status;
         wait(&status);
     }
@@ -69,7 +69,7 @@ int main(void) {
         print_stdout(PROMPT);
         read_command(command_buffer, BUFFER_SIZE);
 
-        /* Ignore empty lines (when user just presses Enter) */
+        // Ignore empty lines (when user just presses Enter)
         if (strnlen(command_buffer, BUFFER_SIZE) > 0) {
             execute_simple_command(command_buffer);
         }
