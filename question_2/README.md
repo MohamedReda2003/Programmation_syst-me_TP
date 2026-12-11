@@ -8,7 +8,6 @@ It creates a child process with `fork()` and runs the command using `execlp()`.
 - Displays a welcome message and a prompt (`enseash % `).
 - Executes commands found in the system's `PATH`.
 - Ignores empty lines.
-- Exits when the user enters `exit` or presses **Ctrl+D**.
 - Displays an error if process creation or command execution fails.
 
 Commands are run **without arguments**. The shell does not support command parsing, pipes, or input/output redirection.
@@ -29,13 +28,11 @@ gcc messages2.c -o enseash
 
 ## Example
 
-The program's welcome and exit messages are currently displayed in French:
+The program's welcome message is currently displayed in French:
 
 ```text
 Bienvenue dans le Shell ENSEA.
-Pour quitter, tapez 'exit'.
-enseash % exit
-Bye bye...
+enseash %
 ```
 
 ![Command prompt](images/command_prompt.png)

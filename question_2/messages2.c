@@ -5,11 +5,9 @@
 #include <sys/types.h>
 
 #define BUFFER_SIZE 1024
-#define EXIT_CMD "exit"
 
-#define WELCOME_MSG "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
+#define WELCOME_MSG "Bienvenue dans le Shell ENSEA.\n"
 #define PROMPT "enseash % "
-#define BYE_MSG "Bye bye...\n"
 #define ERR_FORK_MSG "Error: fork failed.\n"
 #define ERR_EXEC_MSG "Command not found or execution failed.\n"
 
@@ -37,17 +35,7 @@ ssize_t read_command(char *buffer, size_t max_size) {
     return bytes_read;
 }
 
-/* Checks if the user requested to exit the shell (EOF or 'exit' command) */
-int should_exit(ssize_t bytes_read, const char *command) {
-    if (bytes_read <= 0) {
-        print_stdout("\n");
-        return 1;
-    }
-    if (strncmp(command, EXIT_CMD, BUFFER_SIZE) == 0) {
-        return 1;
-    }
-    return 0;
-}
+
 
 /* Forks a child process to execute a single command without arguments */
 void execute_simple_command(const char *command) {
@@ -74,18 +62,12 @@ void execute_simple_command(const char *command) {
 
 int main(void) {
     char command_buffer[BUFFER_SIZE];
-    ssize_t bytes_read;
 
     print_stdout(WELCOME_MSG);
 
     while (1) {
         print_stdout(PROMPT);
-        bytes_read = read_command(command_buffer, BUFFER_SIZE);
-
-        if (should_exit(bytes_read, command_buffer)) {
-            print_stdout(BYE_MSG);
-            break;
-        }
+        read_command(command_buffer, BUFFER_SIZE);
 
         /* Ignore empty lines (when user just presses Enter) */
         if (strnlen(command_buffer, BUFFER_SIZE) > 0) {
