@@ -97,6 +97,7 @@ int execute_simple_command(const char *command) {
         perror("execlp");
         exit(EXIT_FAILURE);
     } else {
+        // Wait for the child process to finish and return its exit status
         int status;
         pid_t waited_pid = wait(&status);
         check_syscall(waited_pid, "wait");

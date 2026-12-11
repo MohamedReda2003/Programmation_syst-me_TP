@@ -159,7 +159,7 @@ int extract_redirections(char **argv, int *argc, Redirections *redir) {
 
     redir->input_file = NULL;
     redir->output_file = NULL;
-
+    // Iterate through the arguments, identifying redirection tokens and their associated files
     while (read_idx < *argc) {
         if (strncmp(argv[read_idx], REDIR_IN_TOKEN, BUFFER_SIZE) == 0) {
             if (read_idx + 1 >= *argc) {
@@ -179,7 +179,7 @@ int extract_redirections(char **argv, int *argc, Redirections *redir) {
             read_idx++;
         }
     }
-
+    // Null-terminate the compacted argument list and update argc
     argv[write_idx] = NULL;
     *argc = write_idx;
     return REDIR_OK;
@@ -193,7 +193,7 @@ void apply_redirections(Redirections redir) {
         check_syscall(dup2(input_fd, STDIN_FILENO), "dup2 input");
         check_syscall(close(input_fd), "close input");
     }
-
+    // Apply output redirection if specified
     if (redir.output_file != NULL) {
         int output_fd = open(redir.output_file, O_WRONLY | O_CREAT | O_TRUNC, FILE_PERMISSIONS);
         check_syscall(output_fd, "open output");
@@ -250,7 +250,7 @@ int main(void) {
     CommandResult last_result = {NO_COMMAND_EXECUTED, 0, 0};
 
     print_stdout(WELCOME_MSG);
-
+    // Main shell loop
     while (1) {
         display_prompt(last_result);
         bytes_read = read_command(command_buffer, BUFFER_SIZE);

@@ -88,7 +88,7 @@ void display_prompt(CommandResult last_result) {
 ssize_t read_command(char *buffer, size_t max_size) {
     ssize_t bytes_read = read(STDIN_FILENO, buffer, max_size - 1);
     check_syscall(bytes_read, "read");
-
+    // Strip the trailing newline character if present
     if (bytes_read > 0) {
         if (buffer[bytes_read - 1] == '\n') {
             buffer[bytes_read - 1] = NULL_CHAR;
@@ -108,10 +108,11 @@ int is_delimiter(char character) {
 int parse_arguments(char *command_line, char **argv, int max_args) {
     int argc = 0;
     size_t index = 0;
+    // Iterate through the command line, splitting it into arguments based on delimiters
     size_t length = strnlen(command_line, BUFFER_SIZE);
-
     while (index < length && argc < (max_args - 1)) {
         while (index < length && is_delimiter(command_line[index])) {
+            // Replace delimiters with NULL_CHAR to terminate previous argument
             command_line[index] = NULL_CHAR;
             index++;
         }
