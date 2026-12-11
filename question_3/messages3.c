@@ -7,26 +7,27 @@
 #define BUFFER_SIZE 1024
 #define EXIT_CMD "exit"
 
+// Writes a null-terminated message to standard output
 #define WELCOME_MSG "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
 #define PROMPT "enseash % "
 #define BYE_MSG "Bye bye...\n"
 #define ERR_FORK_MSG "Error: fork failed.\n"
 #define ERR_EXEC_MSG "Command not found or execution failed.\n"
 
-
+// Writes a null-terminated message to standard output
 void print_stdout(const char *message) {
     write(STDOUT_FILENO, message, strnlen(message, BUFFER_SIZE));
 }
 
-
+// Writes a null-terminated message to standard error
 void print_stderr(const char *message) {
     write(STDERR_FILENO, message, strnlen(message, BUFFER_SIZE));
 }
 
-
+// Reads user input from standard input and removes the trailing newline
 ssize_t read_command(char *buffer, size_t max_size) {
     ssize_t bytes_read = read(STDIN_FILENO, buffer, max_size - 1);
-
+    // Check for read errors
     if (bytes_read > 0) {
         if (buffer[bytes_read - 1] == '\n') {
             buffer[bytes_read - 1] = '\0';
@@ -49,7 +50,7 @@ int should_exit(ssize_t bytes_read, const char *command) {
     return 0;
 }
 
-
+// Spawns a child process to run a single command
 void execute_simple_command(const char *command) {
     pid_t pid = fork();
 
@@ -71,13 +72,13 @@ void execute_simple_command(const char *command) {
         wait(&status);
     }
 }
-
+// Main function implementing the shell loop
 int main(void) {
     char command_buffer[BUFFER_SIZE];
     ssize_t bytes_read;
 
     print_stdout(WELCOME_MSG);
-
+    // Main shell loop
     while (1) {
         print_stdout(PROMPT);
         bytes_read = read_command(command_buffer, BUFFER_SIZE);
