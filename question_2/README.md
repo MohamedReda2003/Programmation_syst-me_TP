@@ -1,4 +1,4 @@
-# ENSEA Shell — Simple Command Execution
+# ENSEA Shell - Simple Command Execution
 
 This program implements a minimal shell that reads and executes one command at a time.
 It creates a child process with `fork()` and runs the command using `execlp()`.

@@ -6,7 +6,6 @@
 
 int main(void) {
     const char *welcome_msg = "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n";
-    const char *bye_msg = "Bye bye...\n";
     const char *prompt = "enseash % ";
     char buffer[BUFFER_SIZE];
     ssize_t bytes_read;
@@ -18,12 +17,6 @@ int main(void) {
 
         bytes_read = read(STDIN_FILENO, buffer, BUFFER_SIZE - 1);
 
-        // Ctrl+D (EOF)
-        if (bytes_read <= 0) {
-            write(STDOUT_FILENO, "\n", 1);
-            write(STDOUT_FILENO, bye_msg, strlen(bye_msg));
-            break;
-        }
 
         
         if (buffer[bytes_read - 1] == '\n') {
@@ -32,11 +25,7 @@ int main(void) {
             buffer[bytes_read] = '\0';
         }
 
-        // Verify if the user has typed "exit"
-        if (strcmp(buffer, "exit") == 0) {
-            write(STDOUT_FILENO, bye_msg, strlen(bye_msg));
-            break;
-        }
+     
     }
 
     return EXIT_SUCCESS;
