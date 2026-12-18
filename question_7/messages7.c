@@ -43,7 +43,7 @@
 #include "../question_6/messages6.c"
 #define execute_command execute_command_old
 #define print_stdout print_stdout_old
-
+//Structure holding the execution outcome of the last command
 
 
 //Structure holding extracted redirection file paths
@@ -53,55 +53,6 @@ typedef struct {
 } Redirections;
 
 
-// Extracts '<' and '>' redirections from argv and compacts remaining command arguments
-int extract_redirections(char **argv, int *argc, Redirections *redir) {
-    int read_idx = 0;
-    int write_idx = 0;
-
-    redir->input_file = NULL;
-    redir->output_file = NULL;
-    // Iterate through the arguments, identifying redirection tokens and their associated files
-    while (read_idx < *argc) {
-        if (strncmp(argv[read_idx], REDIR_IN_TOKEN, BUFFER_SIZE) == 0) {
-            if (read_idx + 1 >= *argc) {
-                return REDIR_SYNTAX_ERROR;
-            }
-            redir->input_file = argv[read_idx + 1];
-            read_idx += 2;
-        } else if (strncmp(argv[read_idx], REDIR_OUT_TOKEN, BUFFER_SIZE) == 0) {
-            if (read_idx + 1 >= *argc) {
-                return REDIR_SYNTAX_ERROR;
-            }
-            redir->output_file = argv[read_idx + 1];
-            read_idx += 2;
-        } else {
-            argv[write_idx] = argv[read_idx];
-            write_idx++;
-            read_idx++;
-        }
-    }
-    // Null-terminate the compacted argument list and update argc
-    argv[write_idx] = NULL;
-    *argc = write_idx;
-    return REDIR_OK;
-}
-
-// Applies stdin and stdout file redirections inside the child process
-void apply_redirections(Redirections redir) {
-    if (redir.input_file != NULL) {
-        int input_fd = open(redir.input_file, O_RDONLY);
-        check_syscall(input_fd, "open input");
-        check_syscall(dup2(input_fd, STDIN_FILENO), "dup2 input");
-        check_syscall(close(input_fd), "close input");
-    }
-    // Apply output redirection if specified
-    if (redir.output_file != NULL) {
-        int output_fd = open(redir.output_file, O_WRONLY | O_CREAT | O_TRUNC, FILE_PERMISSIONS);
-        check_syscall(output_fd, "open output");
-        check_syscall(dup2(output_fd, STDOUT_FILENO), "dup2 output");
-        check_syscall(close(output_fd), "close output");
-    }
-}
 
 void print_stdout(const char *message) {
     size_t length = strnlen(message, BUFFER_SIZE);

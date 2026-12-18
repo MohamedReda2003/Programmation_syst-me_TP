@@ -3,7 +3,8 @@
 int main(void) {
     char command_buffer[BUFFER_SIZE];
     ssize_t bytes_read;
-    CommandResult last_result = {NO_COMMAND_EXECUTED, 0, 0};
+    
+    CommandResult last_result = {NO_COMMAND_EXECUTED, init_wait_status, init_elapsed_time};
 
     print_stdout(WELCOME_MSG);
 

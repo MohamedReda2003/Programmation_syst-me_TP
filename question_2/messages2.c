@@ -29,7 +29,10 @@ ssize_t read_command(char *buffer, size_t max_size) {
     if (bytes_read > 0) {
         if (buffer[bytes_read - 1] == '\n') {
             buffer[bytes_read - 1] = '\0';
-        } else {
+        } 
+        else if(buffer[bytes_read - 1] == ' ') {
+            buffer[bytes_read - 1] = '\0';
+        }else {
             buffer[bytes_read] = '\0';
         }
     }
