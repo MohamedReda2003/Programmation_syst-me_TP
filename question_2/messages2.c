@@ -24,7 +24,8 @@ void print_stderr(const char *message) {
 // Reads user input from standard input and removes the trailing newline
 ssize_t read_command(char *buffer, size_t max_size) {
     ssize_t bytes_read = read(STDIN_FILENO, buffer, max_size - 1);
-
+    
+    // Ensure the buffer is null-terminated and remove the newline character if present
     if (bytes_read > 0) {
         if (buffer[bytes_read - 1] == '\n') {
             buffer[bytes_read - 1] = '\0';
@@ -45,7 +46,7 @@ void execute_simple_command(const char *command) {
         print_stderr(ERR_FORK_MSG);
         return;
     }
-
+    
     if (pid == 0) {
         // Child process: replace current image with the requested command
         execlp(command, command, (char *)NULL);
@@ -60,20 +61,3 @@ void execute_simple_command(const char *command) {
     }
 }
 
-int main(void) {
-    char command_buffer[BUFFER_SIZE];
-
-    print_stdout(WELCOME_MSG);
-
-    while (1) {
-        print_stdout(PROMPT);
-        read_command(command_buffer, BUFFER_SIZE);
-
-        // Ignore empty lines (when user just presses Enter)
-        if (strnlen(command_buffer, BUFFER_SIZE) > 0) {
-            execute_simple_command(command_buffer);
-        }
-    }
-
-    return EXIT_SUCCESS;
-}
