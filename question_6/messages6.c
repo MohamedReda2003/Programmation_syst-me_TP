@@ -92,9 +92,6 @@ ssize_t read_command(char *buffer, size_t max_size) {
     if (bytes_read > 0) {
         if (buffer[bytes_read - 1] == '\n') {
             buffer[bytes_read - 1] = NULL_CHAR;
-        } 
-        else if (buffer[bytes_read - 1] == ' ') {
-            buffer[bytes_read - 1] = NULL_CHAR;
         } else {
             buffer[bytes_read] = NULL_CHAR;
         }
@@ -113,9 +110,8 @@ int parse_arguments(char *command_line, char **argv, int max_args) {
     size_t index = 0;
     // Iterate through the command line, splitting it into arguments based on delimiters
     size_t length = strnlen(command_line, BUFFER_SIZE);
-    //c l l l 
-    while (argc < (max_args - 1)) {
-        while (is_delimiter(command_line[index])) {
+    while (index < length && argc < (max_args - 1)) {
+        while (index < length && is_delimiter(command_line[index])) {
             // Replace delimiters with NULL_CHAR to terminate previous argument
             command_line[index] = NULL_CHAR;
             index++;
@@ -160,7 +156,6 @@ CommandResult execute_command(char *const argv[]) {
     check_syscall(pid, "fork");
     // In the child process, execute the command using execvp
     if (pid == CHILD_PID) {
-        // Execute the command with arguments; if execvp fails, print an error and exit
         execvp(argv[0], argv);
         perror("execvp");
         exit(EXIT_FAILURE);

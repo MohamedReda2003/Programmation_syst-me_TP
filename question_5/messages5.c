@@ -18,8 +18,7 @@
 
 #define MS_PER_SEC 1000L
 #define NS_PER_MS 1000000L
-#define init_wait_status 0
-#define init_elapsed_time 0
+
 #define EXIT_CMD "exit"
 #define WELCOME_MSG "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
 #define BASE_PROMPT "enseash % "
@@ -133,4 +132,3 @@ CommandResult execute_simple_command(const char *command) {
         return result;
     }
 }
-
