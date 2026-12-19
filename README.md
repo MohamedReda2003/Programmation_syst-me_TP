@@ -1,9 +1,9 @@
 # Compte rendu — TP de synthèse « Ensea in the Shell »
 
-**2ᵉ année – Majeure Informatique · ENSEA**
-**Auteur :** Mohamed Reda
-**Dépôt :** https://github.com/MohamedReda2003/Programmation_syst-me_TP
-**Sujet :** [`EnseaSH.pdf`](EnseaSH.pdf) (C. Barès, N. Papazoglou)
+**2ᵉ année – Majeure Informatique - ENSEA** \
+**Auteur :** Mohamed Reda ZHAR - Lucas GARCIA\
+**Dépôt :** https://github.com/MohamedReda2003/Programmation_syst-me_TP \
+**Sujet :** [`EnseaSH.pdf`](EnseaSH.pdf) 
 
 ## 1. Objectif
 
